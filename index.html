@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotebookLM 연수 프롬프트 보드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        netflixBlack: '#141414',
+                        netflixDark: '#181818',
+                        netflixGray: '#2b2b2b',
+                        netflixRed: '#E50914',
+                        netflixRedHover: '#F40612',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body {
+            background-color: #141414;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom Scrollbar for a sleeker look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141414; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, #141414 100%), url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=2874&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-card {
+            background: rgba(24, 24, 24, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 w-full z-50 bg-gradient-to-b from-black/80 to-transparent pb-4 transition-all duration-300 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="text-netflixRed text-2xl font-black tracking-tighter">AI CLASS</span>
+            <span class="text-sm font-semibold text-gray-300 border-l border-gray-600 pl-2 ml-2">Series</span>
+        </div>
+        <nav class="hidden md:flex gap-6 text-sm font-medium text-gray-300">
+            <a href="#section-content" class="hover:text-white transition">기본 자료 생성</a>
+            <a href="#section-design" class="hover:text-white transition">캐릭터 & 디자인</a>
+            <a href="#section-slide" class="hover:text-white transition">슬라이드 자동화</a>
+            <a href="#section-edit" class="hover:text-white transition">개별 수정</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 px-6 md:px-12 flex flex-col items-center text-center">
+        <span class="text-netflixRed font-bold tracking-widest text-sm mb-4">NOTEBOOKLM 심화편</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">수업 자료가 <br class="md:hidden">10분 만에 완성된다</h1>
+        <p class="text-lg md:text-xl text-gray-300 max-w-2xl font-light mb-8 shadow-sm">
+            동영상, 인포그래픽, 마인드맵부터 PPT 슬라이드까지 전부 뽑아내는<br class="hidden md:block">
+            쓰로인훈쌤의 <strong>'수업 자료 완전 자동화'</strong> 핵심 프롬프트 모음입니다.
+        </p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow px-6 md:px-12 pb-24 space-y-16 max-w-7xl mx-auto w-full">
+
+        <!-- Category 1: 기본 자료 생성 -->
+        <section id="section-content" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="text-netflixRed text-3xl leading-none">|</span> 1단계: 기본 자료 생성
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col hover:scale-[1.02] transition-transform duration-300 group">
+                    <div class="mb-4">
+                        <span class="bg-gray-800 text-gray-300 text-xs font-bold px-2 py-1 rounded">① 설명 동영상</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">화이트보드 설명 영상</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">교과서 PDF를 기반으로 일상의 구체적인 변화 사례를 담은 한국어 영상을 생성합니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "초등학교 3학년 학생들이 옛날과 오늘날의 의식주·교통·통신 변화를 쉽게 이해할 수 있도록, 가마 → 자동차, 편지 → 스마트폰처럼 일상의 구체적인 변화 사례를 중심으로 설명해 줘."
+                    </div>
+                    <button onclick="copyToClipboard('prompt_video', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col hover:scale-[1.02] transition-transform duration-300 group">
+                    <div class="mb-4">
+                        <span class="bg-gray-800 text-gray-300 text-xs font-bold px-2 py-1 rounded">② 인포그래픽</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">대조 레이아웃 (스케치 노트)</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">옛날과 오늘날을 한눈에 비교할 수 있도록 왼쪽/오른쪽으로 나눈 대조형 인포그래픽을 만듭니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "초등학교 3학년을 위해 옛날과 오늘날의 의식주(옷·음식·집) 생활 모습 변화를 한눈에 비교할 수 있도록, 왼쪽은 옛날·오른쪽은 오늘날로 나뉜 대조 레이아웃으로 정리해 줘."
+                    </div>
+                    <button onclick="copyToClipboard('prompt_info', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col hover:scale-[1.02] transition-transform duration-300 group">
+                    <div class="mb-4">
+                        <span class="bg-gray-800 text-gray-300 text-xs font-bold px-2 py-1 rounded">③ 마인드맵</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">핵심 개념 마인드맵</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">단원의 주요 가지(의식주, 교통, 통신)를 중심으로 내용을 구조화하여 마인드맵을 생성합니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "옛날과 오늘날 생활 모습 변화를 의식주, 교통, 통신 세 가지 가지를 중심으로 마인드맵을 만들어 줘."
+                    </div>
+                    <button onclick="copyToClipboard('prompt_mindmap', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 2: 캐릭터 & 디자인 -->
+        <section id="section-design" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="text-netflixRed text-3xl leading-none">|</span> 2단계: 나노바나나 활용 (제미나이 탭)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col border-t-4 border-t-yellow-500 hover:scale-[1.02] transition-transform duration-300">
+                    <div class="mb-4">
+                        <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">③ 나노바나나 디자인</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">마인드맵 디자인 업그레이드</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">노트북LM에서 다운받은 마인드맵 이미지를 제미나이에 올리고 예쁘게 변환합니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "이 마인드맵의 구조와 핵심 내용은 그대로 유지하면서, 초등학생이 좋아할 만한 밝고 컬러풀한 인포그래픽 스타일로 새롭게 디자인해줘. 의식주·교통·통신 각 가지가 시각적으로 명확히 구분되도록 색상을 달리해줘."
+                    </div>
+                    <button onclick="copyToClipboard('prompt_nano_mindmap', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col border-t-4 border-t-yellow-500 hover:scale-[1.02] transition-transform duration-300">
+                    <div class="mb-4">
+                        <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">④ 캐릭터 세트</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">첫 번째 학급 캐릭터 생성</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">3x3 그리드 형태로 선생님만의 일관된 캐릭터 세트를 최초 생성합니다. 괄호 부분을 수정하세요.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "귀엽고 친근한 느낌의 초등학교 교사 캐릭터를 3×3 그리드 형태의 캐릭터 시트로 그려줘. 다양한 자세나 표정·몸짓이 드러나게 제작해줘. 그림체는 세련되면서도 약간의 귀여움이 가미되어야 해. 전문적이고 스마트하고 친근한 느낌으로. 텍스트는 없이, 배경은 흰 색으로. <strong>[캐릭터 특징 직접 입력 - 예: 단발머리, 밝은 파란색 셔츠]</strong>"
+                    </div>
+                    <button onclick="copyToClipboard('prompt_char_1', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col border-t-4 border-t-yellow-500 hover:scale-[1.02] transition-transform duration-300">
+                    <div class="mb-4">
+                        <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">④ 캐릭터 세트 (연장)</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">추가 포즈 세트 생성</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">생성된 이미지를 참조 이미지로 두고 일관성을 유지하며 다른 포즈들을 추가로 만듭니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "이것과 겹치지 않는 표정 몸짓 세트 더 만들어줘. (인사하는 모습, 학생과 눈높이 맞추는 모습, 생각하는 모습, 당황한 모습 포함)"
+                    </div>
+                    <button onclick="copyToClipboard('prompt_char_2', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Category 3: 슬라이드 자동화 -->
+        <section id="section-slide" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="text-netflixRed text-3xl leading-none">|</span> 3단계: 슬라이드 완성 및 연장
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col hover:scale-[1.02] transition-transform duration-300">
+                    <div class="mb-4">
+                        <span class="bg-blue-900/40 text-blue-300 text-xs font-bold px-2 py-1 rounded">⑤ 슬라이드 1단계</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">채팅창 개요 먼저 뽑기</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">노트북LM 메인 채팅창에서 슬라이드 구조(개요)를 먼저 확정합니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "옛날과 오늘날의 생활 모습(의식주·교통·통신 변화)을 주제로 초등학교 3학년 교육용 슬라이드 15장의 개요를 짜줘. 각 슬라이드의 제목과 핵심 내용을 번호 순서대로 나열해줘."
+                    </div>
+                    <button onclick="copyToClipboard('prompt_slide_1', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col hover:scale-[1.02] transition-transform duration-300">
+                    <div class="mb-4">
+                        <span class="bg-blue-900/40 text-blue-300 text-xs font-bold px-2 py-1 rounded">⑤ 슬라이드 2단계</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">슬라이드 자료 맞춤설정</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">확정한 개요를 복사한 후, '슬라이드 자료' 생성 프롬프트에 함께 붙여넣어 생성합니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "슬라이드 개요에 따라 슬라이드를 구성해줘. 텍스트 큼직하게 배치하고 모든 슬라이드에 소스의 쓰로인캐릭터세트의 캐릭터가 상황에 어울리게 배치되도록 해줘. 디자인 스타일은 소스의 신나는_교통_탐험과 일관성을 가지도록 해줘.(중요) 소스 신나는_교통_탐험은 디자인이나 레이아웃 참고용이니 내용은 무시하도록. 우측 하단 영역은 모든 슬라이드에서 똑같은 단색이 되도록 해줘.<br><br><strong>[개요 붙여넣기]</strong>"
+                    </div>
+                    <button onclick="copyToClipboard('prompt_slide_2', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="glass-card rounded-xl p-6 flex flex-col hover:scale-[1.02] transition-transform duration-300">
+                    <div class="mb-4">
+                        <span class="bg-blue-900/40 text-blue-300 text-xs font-bold px-2 py-1 rounded">⑥ 연장 생성</span>
+                        <h3 class="text-xl font-bold mt-2 text-white">16~30장 무한 확장 (재등록)</h3>
+                        <p class="text-sm text-gray-400 mt-2 h-10">생성한 슬라이드를 PDF로 재등록 후, 앞선 디자인과 완벽하게 똑같이 다음 장들을 뽑아냅니다.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm text-gray-300 mb-6 flex-grow font-mono leading-relaxed break-keep">
+                        "<strong>(16~30장 개요 먼저 붙여넣기)</strong><br><br>방금 소스로 재등록한 슬라이드 자료와 완벽하게 일관성이 유지되도록 동일한 템플릿과 스타일로 다음 개요의 슬라이드를 만들어줘."
+                    </div>
+                    <button onclick="copyToClipboard('prompt_slide_3', this)" class="bg-netflixRed hover:bg-netflixRedHover text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Category 4: 슬라이드 개별 수정 -->
+        <section id="section-edit" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="text-netflixRed text-3xl leading-none">|</span> 4단계: 슬라이드 개별 수정 팁
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="glass-card rounded-lg p-5 group flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-gray-100 mb-1">캐릭터 교체</h4>
+                        <p class="text-xs text-gray-400 mb-3">AI가 엉뚱한 사람을 넣었을 때</p>
+                    </div>
+                    <button onclick="copyToClipboard('edit_1', this)" class="bg-[#2b2b2b] hover:bg-white hover:text-black text-gray-200 py-2 px-3 rounded text-sm font-medium transition-colors w-full text-left truncate flex justify-between items-center">
+                        <span class="truncate pr-2">캐릭터를 소스의 캐릭터...</span>
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-lg p-5 group flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-gray-100 mb-1">텍스트 수정</h4>
+                        <p class="text-xs text-gray-400 mb-3">제목이나 본문 내용을 바꿀 때</p>
+                    </div>
+                    <button onclick="copyToClipboard('edit_2', this)" class="bg-[#2b2b2b] hover:bg-white hover:text-black text-gray-200 py-2 px-3 rounded text-sm font-medium transition-colors w-full text-left truncate flex justify-between items-center">
+                        <span class="truncate pr-2">제목을 "옛날의 교통..."</span>
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-lg p-5 group flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-gray-100 mb-1">이미지 스타일 변경</h4>
+                        <p class="text-xs text-gray-400 mb-3">그림체를 다른 느낌으로 바꿀 때</p>
+                    </div>
+                    <button onclick="copyToClipboard('edit_3', this)" class="bg-[#2b2b2b] hover:bg-white hover:text-black text-gray-200 py-2 px-3 rounded text-sm font-medium transition-colors w-full text-left truncate flex justify-between items-center">
+                        <span class="truncate pr-2">이 슬라이드의 이미지를...</span>
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-lg p-5 group flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-gray-100 mb-1">레이아웃 변경</h4>
+                        <p class="text-xs text-gray-400 mb-3">좌우/상하 배치를 뒤집고 싶을 때</p>
+                    </div>
+                    <button onclick="copyToClipboard('edit_4', this)" class="bg-[#2b2b2b] hover:bg-white hover:text-black text-gray-200 py-2 px-3 rounded text-sm font-medium transition-colors w-full text-left truncate flex justify-between items-center">
+                        <span class="truncate pr-2">텍스트를 왼쪽에, 이미지를...</span>
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#141414] border-t border-gray-800 py-8 text-center text-gray-500 text-sm">
+        <p>NotebookLM 2회차 라이브 연수 진행 시나리오 요약본</p>
+        <p class="mt-2 text-gray-600">쓰로인훈쌤 | 기술로 교육의 온도를 높이다</p>
+    </footer>
+
+    <!-- JavaScript Data and Functions -->
+    <script>
+        // 프롬프트 데이터를 자바스크립트 객체로 안전하게 관리
+        const promptData = {
+            'prompt_video': "초등학교 3학년 학생들이 옛날과 오늘날의 의식주·교통·통신 변화를 쉽게 이해할 수 있도록, 가마 → 자동차, 편지 → 스마트폰처럼 일상의 구체적인 변화 사례를 중심으로 설명해 줘.",
+            
+            'prompt_info': "초등학교 3학년을 위해 옛날과 오늘날의 의식주(옷·음식·집) 생활 모습 변화를 한눈에 비교할 수 있도록, 왼쪽은 옛날·오른쪽은 오늘날로 나뉜 대조 레이아웃으로 정리해 줘.",
+            
+            'prompt_mindmap': "옛날과 오늘날 생활 모습 변화를 의식주, 교통, 통신 세 가지 가지를 중심으로 마인드맵을 만들어 줘.",
+            
+            'prompt_nano_mindmap': "이 마인드맵의 구조와 핵심 내용은 그대로 유지하면서, 초등학생이 좋아할 만한 밝고 컬러풀한 인포그래픽 스타일로 새롭게 디자인해줘. 의식주·교통·통신 각 가지가 시각적으로 명확히 구분되도록 색상을 달리해줘.",
+            
+            'prompt_char_1': "귀엽고 친근한 느낌의 초등학교 교사 캐릭터를 3×3 그리드 형태의 캐릭터 시트로 그려줘. 다양한 자세나 표정·몸짓이 드러나게 제작해줘. 그림체는 세련되면서도 약간의 귀여움이 가미되어야 해. 전문적이고 스마트하고 친근한 느낌으로. 텍스트는 없이, 배경은 흰 색으로. [캐릭터 특징 직접 입력 - 예: 단발머리, 밝은 파란색 셔츠]",
+            
+            'prompt_char_2': "이것과 겹치지 않는 표정 몸짓 세트 더 만들어줘. (인사하는 모습, 학생과 눈높이 맞추는 모습, 생각하는 모습, 당황한 모습 포함)",
+            
+            'prompt_slide_1': "옛날과 오늘날의 생활 모습(의식주·교통·통신 변화)을 주제로 초등학교 3학년 교육용 슬라이드 15장의 개요를 짜줘. 각 슬라이드의 제목과 핵심 내용을 번호 순서대로 나열해줘.",
+            
+            'prompt_slide_2': "슬라이드 개요에 따라 슬라이드를 구성해줘. 텍스트 큼직하게 배치하고 모든 슬라이드에 소스의 쓰로인캐릭터세트의 캐릭터가 상황에 어울리게 배치되도록 해줘. 디자인 스타일은 소스의 신나는_교통_탐험과 일관성을 가지도록 해줘.(중요) 소스 신나는_교통_탐험은 디자인이나 레이아웃 참고용이니 내용은 무시하도록. 우측 하단 영역은 모든 슬라이드에서 똑같은 단색이 되도록 해줘.\n\n[여기에 1~15장 개요 붙여넣기]",
+            
+            'prompt_slide_3': "[여기에 16~30장 개요 붙여넣기]\n\n방금 소스로 재등록한 슬라이드 자료와 완벽하게 일관성이 유지되도록 동일한 템플릿과 스타일로 다음 개요의 슬라이드를 만들어줘.",
+            
+            'edit_1': "캐릭터를 소스의 캐릭터 세트에 있는 인물로 바꿔줘",
+            'edit_2': "제목을 \"옛날의 교통수단\"으로 바꾸고 본문에 가마 설명을 추가해줘",
+            'edit_3': "이 슬라이드의 이미지를 스케치 노트 스타일의 옛날 집 그림으로 바꿔줘",
+            'edit_4': "텍스트를 왼쪽에, 이미지를 오른쪽에 배치해줘"
+        };
+
+        function copyToClipboard(id, buttonElement) {
+            const textToCopy = promptData[id];
+            
+            // 호환성을 위한 범용 복사 방식 (textarea 트릭)
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+
+            // UI 변경 로직 (복사 완료 상태 표시)
+            const originalHTML = buttonElement.innerHTML;
+            const originalClasses = buttonElement.className;
+            
+            // 버튼 디자인을 '복사 완료(초록색)' 상태로 변경
+            if(buttonElement.classList.contains('bg-netflixRed')) {
+                buttonElement.className = "bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 w-full transition-colors";
+                buttonElement.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 복사 완료!`;
+            } else {
+                // 작은 버튼들을 위한 변경
+                buttonElement.className = "bg-green-600 text-white py-2 px-3 rounded text-sm font-medium transition-colors w-full text-left truncate flex justify-between items-center";
+                buttonElement.innerHTML = `<span class="truncate pr-2">복사 완료!</span><svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+            }
+
+            // 2초 뒤 원상 복구
+            setTimeout(() => {
+                buttonElement.innerHTML = originalHTML;
+                buttonElement.className = originalClasses;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
